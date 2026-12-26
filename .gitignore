@@ -1,0 +1,47 @@
+research/
+__pycache__/
+downloads/
+build/
+dist/
+*.spec
+!windows.spec
+
+# Local test runs, diagnostics and screenshots
+/tmp*/
+/*.json
+/*.png
+/*.ico
+/network-report*.txt
+# Local experiments and historical measurements
+/API.md
+/TUN-test.cmd
+/tun_test.py
+/compare_parts.py
+/compare_routes.py
+/download.py
+/local_async.py
+/probe_parts.py
+/route_summary.py
+/scaling.py
+/scaling_high.py
+/scaling_summary.py
+/smoke_desktop.py
+/smoke_library.py
+*.log
+*.part
+*.part.lock
+.lock
+*.bin
+*.tmp
+
+# Local credentials and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.pem
+*.pfx
+*.key
+*.py[cod]
+.pytest_cache/
