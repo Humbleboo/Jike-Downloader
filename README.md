@@ -1,47 +1,98 @@
+![即刻 · Jike-Downloader，Windows 夸克网盘下载工具](docs/images/banner.svg)
+
 <p align="center">
-  <img src="docs/images/logo.png" width="88" alt="即刻纸飞机图标">
+  <a href="https://github.com/Humbleboo/Jike-Downloader/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/Humbleboo/Jike-Downloader?label=Release&amp;color=1877ed"></a>
+  <a href="https://github.com/Humbleboo/Jike-Downloader/releases"><img alt="发行附件累计下载量" src="https://img.shields.io/github/downloads/Humbleboo/Jike-Downloader/total?label=Downloads&amp;color=0b947d"></a>
+  <a href="https://github.com/Humbleboo/Jike-Downloader/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/Humbleboo/Jike-Downloader?style=flat&amp;label=Stars&amp;color=e79a22"></a>
+  <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-6554cd"></a>
 </p>
 
-<h1 align="center">即刻 · Jike-Downloader</h1>
-
-<p align="center">在 Windows 上管理夸克网盘文件，暂停大文件下载，随时从上次保存的位置继续。</p>
+<p align="center"><strong>目前仅支持夸克网盘。</strong> 支持文件预览、批量下载和断点续传。</p>
 
 <p align="center">
-  <a href="https://github.com/Humbleboo/Jike-Downloader/releases">下载 Windows 版</a> ·
-  <a href="MVP.md">使用手册</a> ·
-  <a href="#从源码运行">从源码运行</a> ·
-  <a href="LICENSE">GPL-3.0-only</a>
+  <strong><a href="https://github.com/Humbleboo/Jike-Downloader/releases/latest/download/Jike-Downloader-Windows-x64.zip">便携版 ZIP（推荐）</a></strong> ·
+  <a href="https://github.com/Humbleboo/Jike-Downloader/releases/latest/download/Jike-Downloader-Windows-x64.exe">单文件 EXE</a> ·
+  <a href="https://github.com/Humbleboo/Jike-Downloader/releases/latest">发布说明</a>
+</p>
+
+<p align="center">
+  <a href="#快速开始">快速开始</a> · <a href="#网盘支持">网盘支持</a> · <a href="#下载原理">下载原理</a> · <a href="MVP.md">使用手册</a> · <a href="https://github.com/Humbleboo/Jike-Downloader/issues">反馈问题</a>
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/transfer-dark.png">
-  <img src="docs/images/transfer.png" alt="下载队列、实时速度曲线和当前任务的分片进度">
+  <img src="docs/images/transfer.png" alt="即刻的夸克网盘下载队列，底部显示实时速度、进度和连接监控入口">
 </picture>
 
-<p align="center"><sub>截图使用示例文件和模拟速度。实际速度取决于账号、服务端策略和网络条件。</sub></p>
+<p align="center"><sub>界面截图使用示例数据。实际速度取决于账号、服务端策略和网络状况。</sub></p>
 
-## 第一次下载
+## 网盘支持
 
-1. 在 [Releases](https://github.com/Humbleboo/Jike-Downloader/releases) 选择 Windows x64 版本。推荐完整解压 `即刻-Windows-x64.zip`，保留 `_internal` 文件夹，双击 `即刻.exe`。单文件版启动时需要在可写的工作目录临时解压。
-2. 确认电脑已安装 Microsoft Edge。在左下角点 **登录 / 切换账号**，用夸克 App 扫码确认。
-3. 进入 **夸克网盘**，选中文件，核对底部保存目录后点 **开始下载**。要下载多个文件，点 **多选** 并勾选，任务会依次执行。
-4. 下载中断后，在 **正在下载** 里选中任务，点 **继续下载**。如果列表为空，先检查是否切回了原保存目录。
+| 网盘 | 当前状态 | 可用功能与后续方向 |
+| --- | --- | --- |
+| **夸克网盘** | **已支持** | 扫码登录、目录浏览、文件预览、多选下载、断点续传与校验 |
+| 百度网盘 | 暂未支持 | 未来可能接入，尚无确定的上线时间 |
+| 其他网盘 | 暂未支持 | 欢迎在 [Issues](https://github.com/Humbleboo/Jike-Downloader/issues) 里说明你希望支持的网盘和使用场景 |
 
-> 即刻由 [Humbleboo](https://github.com/Humbleboo) 独立开发，与夸克官方无关联。请仅下载有权访问的内容，并遵守服务条款。当前 Windows 构建未做代码签名，请核对下载来源。
+即刻由 [Humbleboo](https://github.com/Humbleboo) 独立开发，与夸克官方无关联。请仅下载有权访问的内容，并遵守服务条款。
 
-## 文件和传输
+## 快速开始
 
-| 想做什么 | 在哪里操作 |
-| --- | --- |
-| 快速找文件 | 切换列表或网格，搜索当前目录。选中文件后按空格预览，再按一次关闭。 |
-| 调整下载策略 | 在偏好设置里开关智能并发和动态分片。下载面板的并发上限限制同时发出的分片请求数。 |
-| 排查速度波动 | 下载时打开连接监控，查看各路请求的进度和重试次数。空闲时用网络诊断检查连通性。 |
-| 处理校验异常 | 打开任务的异常处理面板，选择保留副本、稍后处理或重新下载。详见[校验说明](MVP.md#校验异常)。 |
+需要 **Windows x64 和 Microsoft Edge**。使用发布包无需安装 Python。当前程序未签名，可在[发布页](https://github.com/Humbleboo/Jike-Downloader/releases/latest)核对来源和 SHA-256。
+
+1. **打开即刻**。完整解压 ZIP，保留旁边的 `_internal` 文件夹，双击 `即刻.exe`。单文件 EXE 启动时需要在可写的工作目录临时解压。
+2. **登录夸克**。点左下角「登录 / 切换账号」，用夸克 App 扫码确认。扫码不可用时可选「浏览器登录」。
+3. **选择文件**。进入「夸克网盘」，双击文件夹进入目录，按空格预览选中的文件。核对保存目录后点「开始下载」。多个文件可点「多选」勾选，再点「批量下载」。
+4. **继续或查看结果**。中断后进入「正在下载」，选中任务并点「继续下载」。完成的文件会出现在「已下载」。若找不到旧任务，先切回原保存目录。
+
+| 网格预览 · 多选文件 | 深色列表 · 批量下载 |
+| :---: | :---: |
+| ![夸克网盘网格视图，选中视频和音频](docs/images/grid.png) | ![深色模式下的列表多选与批量下载按钮](docs/images/files.png) |
+
+## 下载原理
+
+**为什么多路下载有时更快？** 当单个请求没能用满带宽时，同时读取不同区间，能让其他请求在某一路等待响应时继续收数据。如果总带宽或服务端的整体速率已经达到上限，继续加并发可能只会增加等待和重试。
+
+| 阶段 | 即刻如何处理 | 对应源码 |
+| --- | --- | --- |
+| ① 确认文件 | 用当前账号获取所选文件的下载链接，先读取 1 字节，检查服务器返回的区间和文件大小。 | [drive.py](drive.py) · [transfer.py](transfer.py) |
+| ② 并行读取 | 使用 HTTP Range 请求不同字节区间。智能模式从最多 32 路起步，结合有效速度和失败情况调整后续请求数。 | [AdaptiveLimit](transfer.py#L131) |
+| ③ 动态分片 | 根据近期速度调整每次请求的数据量，通常在 128 KiB 到 2 MiB 之间。临近结束时缩小分片，减少等待最后几路的时间。 | [Scheduler](transfer.py#L177) |
+| ④ 保存断点 | 每完成 512 KiB 就记录该块的 SHA-256，文件末尾按实际长度保存。恢复时重读并检查已保存的块，只补缺失或校验失败的部分。 | [断点恢复](transfer.py#L245) |
+| ⑤ 完成校验 | 文件大小和本地分片通过检查后，若有远端校验值，MD5 或 CRC64 任一匹配即可通过。两者都缺失时标记为仅本地校验。 | [校验与异常处理](MVP.md#校验异常) |
+
+### 怎么选并发上限
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/lanes.png" alt="连接监控示例，232 个活动请求，目标和上限均为 256"></td>
+<td valign="top">
+
+**先用默认智能模式。** 256 路是单个文件的分片请求上限。批量任务按顺序执行，一次下载一个文件。
+
+**下载时看「连接监控」。** 每格代表一个分片请求位置。绿色表示正在接收，蓝色正在等待，橙色偏慢，红色停滞，灰色空闲。悬停可查看速度和重试次数。
+
+**速度波动时看「网络诊断」。** 快速检测只测连通性。深度测速会实际读取文件数据，完整一轮约消耗 122 MiB 流量。报告会推荐档位，由你决定是否调整。
+
+[查看测速方法与推荐依据](MVP.md#快速检测与深度测速)
+
+</td>
+</tr>
+</table>
+
+## 常见问题
 
 <details>
-<summary>查看深色模式下的文件多选</summary>
+<summary>能直接粘贴夸克分享链接，或一次下载整个文件夹吗？</summary>
 
-![深色模式下勾选多个文件并批量下载](docs/images/files.png)
+当前从已登录账号的网盘目录选择文件。对于有权下载的分享内容，可先在夸克官方页面转存到自己的网盘，再回到即刻刷新。暂不支持直接解析分享链接或批量下载整个文件夹。
+
+</details>
+
+<details>
+<summary>为什么显示校验异常？需要立即重下吗？</summary>
+
+先点「处理异常」查看校验报告。可以保留副本、稍后处理或确认重新下载。若 MD5 和 CRC64 的结论不同，报告会分别列出结果。完整性校验不能证明文件来源安全。
 
 </details>
 

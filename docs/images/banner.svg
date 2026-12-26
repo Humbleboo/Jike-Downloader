@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 252" width="1080" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">即刻 · 夸克网盘下载工具</title>
+  <desc id="desc">Jike-Downloader for Windows。一架蓝色纸飞机沿着分片汇聚的轨迹向右上方飞行。</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".35">
+      <stop stop-color="#0b1634"/><stop offset=".62" stop-color="#10295b"/><stop offset="1" stop-color="#144997"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#1d94ff" stop-opacity=".68"/><stop offset="1" stop-color="#1577ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x2=".8" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".55" stop-color="#e7f7ff"/><stop offset="1" stop-color="#7ad9ff"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#63dfff" stop-opacity="0"/><stop offset="1" stop-color="#7ce8ff"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#91cfff" opacity=".35"/>
+    </pattern>
+    <clipPath id="border"><rect width="1080" height="252" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#border)">
+    <rect width="1080" height="252" fill="url(#night)"/>
+    <circle cx="888" cy="134" r="294" fill="url(#light)"/>
+    <path fill="url(#dots)" d="M620 0h460v252H620z"/>
+    <g fill="none" stroke="#8fcaff" opacity=".24">
+      <circle cx="892" cy="130" r="114"/><circle cx="892" cy="130" r="149"/><circle cx="892" cy="130" r="187"/>
+    </g>
+    <g fill="none" stroke="url(#trail)" stroke-linecap="round">
+      <path d="M661 182C716 184 774 178 886 135" stroke-width="3" stroke-dasharray="12 9"/>
+      <path d="M527 218Q745 218 879 146" stroke-width="5"/>
+      <path d="M617 262Q789 220 868 159" stroke-width="2"/>
+    </g>
+    <g fill="#89efff"><circle cx="789" cy="81" r="5"/><circle cx="1020" cy="54" r="4"/><circle cx="736" cy="224" r="3"/></g>
+    <path fill="#fff" d="M747 40l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5zM1009 147l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/>
+    <g transform="translate(795 32) scale(2.14)">
+      <path fill="#1359d1" d="M31 55L37 83L53 65L86 9Z"/>
+      <path fill="#4ccfff" d="M37 83L41 58L86 9L53 65Z"/>
+      <path fill="url(#wing)" d="M5 43Q1 41 6 39L83 8Q89 6 86 13L68 82Q67 87 63 84L41 58L78 16L31 55Z"/>
+    </g>
+    <g font-family="Segoe UI,Microsoft YaHei UI,PingFang SC,Noto Sans CJK SC,sans-serif">
+      <text x="58" y="63" fill="#7fddff" font-size="19" font-weight="700" letter-spacing="3">JIKE-DOWNLOADER</text>
+      <text x="54" y="143" fill="#fff" font-size="58" font-weight="700">即刻<tspan fill="#67b9ff"> · </tspan>夸克网盘下载工具</text>
+      <text x="59" y="201" fill="#c6dcff" font-size="24" letter-spacing="1">Windows  x64　 /　 智能分片　 断点续传　 实时监控</text>
+    </g>
+  </g>
+</svg>
